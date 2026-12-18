@@ -8,13 +8,18 @@
 html,body{height:100%;margin:0;background:#fff0f5;width:100%;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{display:flex;align-items:center;justify-content:center}
 canvas{display:block;touch-action:none}
+#bg{position:fixed;left:0;top:0;width:100vw;height:100vh;filter:blur(14px) saturate(1.1);transform:scale(1.08);z-index:0}
+#c{position:relative;z-index:1}
+body{position:relative}
 </style>
 </head>
 <body>
+<canvas id="bg" width="192" height="108"></canvas>
 <canvas id="c"></canvas>
 <script>
 const W=960,H=540;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const bgc=document.getElementById('bg'),bgx=bgc.getContext('2d');
 let SC=1,DPR=1;
 function fit(){
   SC=Math.min(innerWidth/W,innerHeight/H);DPR=Math.min(devicePixelRatio||1,2);
@@ -779,6 +784,7 @@ function loop(now){
   const dt=lastT?Math.min(0.05,(now-lastT)/1000):0;lastT=now;T+=dt;
   if(screen==='game')update(dt);else if(screen==='balao')updBalao(dt);else if(screen==='agua')updAgua(dt);else if(screen==='lanche')updLanche(dt);else updFx(dt);
   draw();
+  bgx.drawImage(cv,0,0,bgc.width,bgc.height);
   requestAnimationFrame(loop);
 }
 P=mkChar('elisa',100,400);A=mkChar('luisa',800,400);
