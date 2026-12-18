@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Arruma ou Bagunça? - Elisa e Luísa</title>
 <style>
-html,body{height:100%;margin:0;background:#fff0f5;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{height:100%;margin:0;background:#fff0f5;width:100%;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{display:flex;align-items:center;justify-content:center}
 canvas{display:block;touch-action:none}
 </style>
@@ -705,7 +705,14 @@ function hit(p){
   return null;
 }
 function setT(p){P.tx=p.x;P.ty=p.y;}
+let fullTried=false;
+function goFull(){
+  const el=document.documentElement;
+  if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});
+  if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
+}
 cv.addEventListener('pointerdown',e=>{
+  if(!fullTried){fullTried=true;goFull();}
   ac();
   const p=toL(e);const b=hit(p);
   if(b){b.act();return;}
