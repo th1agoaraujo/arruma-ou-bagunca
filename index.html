@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fff0f5">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Arruma ou Bagunça? - Elisa e Luísa</title>
 <style>
@@ -710,14 +713,15 @@ function hit(p){
   return null;
 }
 function setT(p){P.tx=p.x;P.ty=p.y;}
-let fullTried=false;
 function goFull(){
   const el=document.documentElement;
-  if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});
-  if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
+  if(document.fullscreenElement||!el.requestFullscreen)return;
+  el.requestFullscreen().then(()=>{
+    if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
+  }).catch(()=>{});
 }
 cv.addEventListener('pointerdown',e=>{
-  if(!fullTried){fullTried=true;goFull();}
+  goFull();
   ac();
   const p=toL(e);const b=hit(p);
   if(b){b.act();return;}
